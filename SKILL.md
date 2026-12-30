@@ -41,8 +41,9 @@ Compare landmarks, proportions, facial planes, seam paths, hair parting, asymmet
 ## Build and review
 
 1. Use matched references as camera guides. Block out height, skeletal landmarks and silhouette in front, side and back. Resolve depth against oblique, overhead and underside views. Prioritise the head likeness, hands, weight distribution and joint placement before secondary detail.
-2. At blockout, detailed mesh, material and rig stages, render corresponding cameras. Compare side by side and overlay silhouettes at common scale. Inspect the close-ups and the actual gameplay distance. Apply the companion's independent review process where available. Record the defect, view, correction and retest. Fix geometry, materials or weights at source, rerender affected and adjacent views and repeat while material issues remain fixable.
-3. Check topology, UVs, normals, texture seams, rig, sockets and budgets as applicable. Exercise shoulders, elbows, crouch, stride and weapon grips for stretching, gaps and clipping. Reimport the export and repeat checks in the target engine.
+2. During blockout and detailed modelling, render only the full-resolution work in progress in neutral grey. Disable automatic LOD generation from first import. Repeat the camera checks at the rig and material stages. Compare side by side and overlay silhouettes at common scale. Inspect the close-ups and the actual gameplay distance. Apply the companion's independent review process where available. Record the defect, view, correction and retest. Fix geometry, materials or weights at source, rerender affected and adjacent views and repeat while material issues remain fixable.
+3. Finish and review the grey edition below before starting any LOD or texture work. Apply this sequence even when working without the companion.
+4. Check topology, UVs, normals, texture seams, rig, sockets and budgets as applicable. Exercise shoulders, elbows, crouch, stride and weapon grips for stretching, gaps and clipping. Reimport the export and repeat checks in the target engine.
 
 ## Standalone equipment
 
@@ -61,6 +62,10 @@ After modelling and before texturing or generating LODs, capture a complete 33-v
 - Render the original full-resolution mesh at every distance. Disable automatic LOD selection, simplification, impostors and adaptive detail. If the engine requires an LOD slot, verify that the selected mesh matches the source. Record the mesh ID and triangle count and flag any unverified substitution.
 - Override every visible surface, including eyes, hair, underwear and attachments, with one opaque, matte, neutral grey lit material. Preserve mesh normals, geometry, skinning and real shadows. Disable all texture sampling, vertex colours, decals, normal and displacement maps, baked shading and material effects. Never desaturate textured captures. Show texture-dependent cards as actual geometry and flag limitations.
 - Compare each view with the reference. Check silhouettes, proportions, planes, seams, thickness, intersections and fit. Fix geometry at source, repeat the companion review loop and rebuild the full grey sheet before finishing materials. Recheck both rendered editions after any subsequent geometry change.
+
+## After grey review
+
+Start LOD creation and texturing only once the full-resolution model and its complete grey sheet have passed review. Neither may begin before or during grey modelling, including background generation, reduction, texture painting, baking, procedural materials or texture application. Record the passing mesh revision for each character state and equipment fit. If that geometry changes, pause both workflows, repeat the grey sheet and review, then rebuild or revalidate dependent LODs and textures.
 
 ## Final edition
 
