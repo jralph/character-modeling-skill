@@ -5,7 +5,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-diagnostics = dict(matcap='procedural curvature shading', normals='view-space unit normal RGB',
+diagnostics = dict(smooth='same master and neutral grey lighting with smooth shading',
+                   matcap='procedural curvature shading', normals='view-space unit normal RGB',
                    ao='geometry-only ambient occlusion', wireframe='visible topology on clay',
                    depth='linear camera depth, fixed range per group', ids='flat stable component IDs')
 angles = dict(front=(0, 0), left54=(-54, 0), right54=(54, 0),
