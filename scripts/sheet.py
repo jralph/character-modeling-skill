@@ -38,6 +38,9 @@ def main():
         plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
                                lod_switching=False, simplification=False, textures=False,
                                material='uniform matte grey', vertex_colours=False)
+    if args.stage == 'engine':
+        plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
+                               lod_switching=False, simplification=False, textures=True)
     path = root / 'plan.json'
     if path.exists() and json.loads(path.read_text('utf8')) != plan:
         parser.error('Different sheet already here. Use a fresh directory.')
