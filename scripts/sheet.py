@@ -5,6 +5,9 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+diagnostics = dict(matcap='procedural curvature shading', normals='view-space unit normal RGB',
+                   ao='geometry-only ambient occlusion', wireframe='visible topology on clay',
+                   depth='linear camera depth, fixed range per group', ids='flat stable component IDs')
 angles = dict(front=(0, 0), left54=(-54, 0), right54=(54, 0),
               left=(-90, 0), right=(90, 0), back=(180, 0),
               top=(0, 90), down54=(0, 54), up54=(0, -54))
@@ -16,7 +19,7 @@ overview = ['head-front', 'head-left', 'full-front', 'full-left54',
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    parser.add_argument('stage', choices=['reference', 'grey', 'red', 'blue', 'green', 'engine'])
+    parser.add_argument('stage', choices=['reference', 'grey', 'red', 'blue', 'green', 'engine', *diagnostics])
     parser.add_argument('title')
     parser.add_argument('--build', action='store_true')
     parser.add_argument('--link', type=Path, action='append', default=[])
@@ -40,6 +43,10 @@ def main():
                                lod_switching=False, simplification=False, textures=False,
                                material='uniform matte ' + args.stage, vertex_colours=False,
                                camera_relative_key=keys[args.stage], fill='soft')
+    if args.stage in diagnostics:
+        plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
+                               lod_switching=False, simplification=False, textures=False,
+                               diagnostic=diagnostics[args.stage])
     if args.stage == 'engine':
         plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
                                lod_switching=False, simplification=False, textures=True)
