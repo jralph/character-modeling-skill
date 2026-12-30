@@ -1,4 +1,4 @@
-"""Plan or assemble a single matched reference or engine sheet. Python 3.9+."""
+"""Plan or assemble a single matched reference, grey or engine sheet. Python 3.9+."""
 import argparse
 import json
 from html import escape
@@ -16,7 +16,7 @@ overview = ['head-front', 'head-left', 'full-front', 'full-left54',
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    parser.add_argument('stage', choices=['reference', 'engine'])
+    parser.add_argument('stage', choices=['reference', 'grey', 'engine'])
     parser.add_argument('title')
     parser.add_argument('--build', action='store_true')
     parser.add_argument('--link', type=Path, action='append', default=[])
@@ -34,6 +34,10 @@ def main():
             shots[key] = dict(file=key+'.png', region=region, view=view,
                               yaw=yaw, elevation=elevation)
     plan = dict(title=args.title, stage=args.stage, labels=labels, shots=shots)
+    if args.stage == 'grey':
+        plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
+                               lod_switching=False, simplification=False, textures=False,
+                               material='uniform matte grey', vertex_colours=False)
     path = root / 'plan.json'
     if path.exists() and json.loads(path.read_text('utf8')) != plan:
         parser.error('Different sheet already here. Use a fresh directory.')
