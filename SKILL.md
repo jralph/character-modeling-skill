@@ -7,6 +7,21 @@ description: Design, model and review game characters, body bases, costumes, arm
 
 Load [design-3d-models](https://github.com/jralph/3d-modeling-skill) by installed name or sibling folder. If already active, reuse that workflow once. Own the shot list, identity, fit and sheet assembly here. Use the companion for construction, independent critique, iterative correction and export checks. If unavailable, follow the loop below and disclose missing review capabilities. Respect narrower requests such as reference only, an existing model review or a single repaired part.
 
+## Mandatory production order
+
+**Full reference library → full-resolution grey model → full-resolution textured model → LODs.** Complete one stage across the entire requested asset set before entering the next. Apply this to every agent, automated importer and background job. Disable automatic LOD generation and switching from first import. Keep existing downstream assets inactive. A quick preview, draft label, time pressure or technical success cannot authorise early work.
+
+For a full build, follow [the review ledger](references/stages.md) and run `python3 scripts/gate.py PROJECT STAGE` **before** starting each stage. Use one ledger for both skills. Validate the stage with `--pass-review` after visual review. For a scoped request, stop at the requested depth. Review-only work may inspect existing assets without rebuilding them. Reuse an existing stage only after verifying its evidence against the current brief and revision. Omit genuinely irrelevant deliverables such as LODs for a printed part. Never skip a required predecessor.
+
+### Review loop at every stage
+
+1. Freeze the brief, approved sources, target views, landmarks, style cues, permitted departures and intended viewing distances. Preserve user-approved references unchanged. Repair the model when it diverges. Never weaken the target, replace an approved image with a render, or adjust perspective to hide a mismatch.
+2. Open every required image at useful resolution. Pair it with the corresponding original reference and the last accepted stage, where available. Align pose, scale, projection and lighting. Use overlays for silhouettes and landmarks, side-by-side crops for form and finish, and a normal viewing-distance check. Resolve camera differences first. For grey, judge shape independently of colour.
+3. Use independent visual and technical reviews for substantial work at **each** stage. Give reviewers the original anchors, current evidence and intended use. Require a verdict with specific observations by subject, view and feature. When unavailable, perform separate visual and technical self-reviews and disclose this. Reproduce disagreements against the source before deciding.
+4. **REJECT** if the result reads as a different design, loses a defining feature, materially changes proportions, construction, likeness or style, or fails a required technical check. One failed critical view fails the stage. Never average it away. **BLOCKED** if evidence is missing, unreadable or unresolved. Counts, file checks and a recognisable silhouette alone cannot establish a pass.
+5. Record expected versus observed, evidence, severity, cause and intended fix. Correct at source. Recapture identical views, inspect neighbouring views for regressions and repeat the full affected review. Change technique if progress stalls. No attempt limit turns a failure into a pass. Continue autonomously while a fix is possible. If blocked, report the failed stage and preserve the last passing revision.
+6. **PASS** only with complete evidence, a close visual match on every defining feature and no unresolved blockers. Record remaining inconsequential differences explicitly. Any upstream change reopens that stage and invalidates dependent passes. Stop later work, repair and repeat reviews in order. Never silently carry forward stale sheets or LODs.
+
 ## Plan one subject at a time
 
 Infer style, scale, engine, skeleton, proportions and budgets from project material. Use the companion's guidance for user involvement. Keep separate directories for each character, outfit, equipment asset, fit and revision. Record stable asset IDs, dependencies, body measurements, handedness, distinctive features, palette, materials and attachment points. Preserve existing approved work.
@@ -32,28 +47,29 @@ Each edition has 33 independent images. Use identical framing, pose, world light
 
 Match the example's single-row composition on a cool grey studio gradient with a bold upper-left title, soft contact shadows and short uppercase captions beneath each panel. Lead with large front and profile portraits, front, left 54° and back full figures, then a large frontal torso or loadout detail. Reuse the six corresponding images for this overview. Follow with the complete labelled groups. Keep one character and one state per sheet. Maintain common scale and baseline within each group. Use portrait frames with comfortable margins, neutral orthographic projection where possible and no HUD.
 
-## Reference edition
+## Stage 1 · Full reference library
 
 Generate each planned image separately with the model's image generation tool. Start with full front, then head front, profile and back. Feed accepted anchors and the same identity description into subsequent generations. Specify one target region, camera and pose per call. Request unlabelled single images. Never split a generated collage, mirror an opposite side or enlarge a full figure to fabricate detail. Save each original under its planned filename and record prompts, inputs and generation IDs where available.
 
 Compare landmarks, proportions, facial planes, seam paths, hair parting, asymmetric details and colour boundaries across views. Treat generated angles as targets, not measured geometry. Regenerate conflicting panels against the anchors. Assemble and visually inspect the complete reference before modelling. Preserve it as the comparison baseline. If generation is unavailable, retain the plan and flag missing images.
 
-## Build and review
+Treat the base, each equipped state and each standalone fit as distinct subjects. Require every requested 33-view reference sheet before making any model. A single concept, a base-only sheet or a reused wearer image cannot cover the other subjects. Preserve approved generated studies as anchors. Supplement missing views in the same style. Check every panel against identity, anatomy, pose, outfit construction, handedness and material boundaries. Reject inconsistency, misframing or incomplete coverage. Repair only the affected unapproved panels and review the whole set again.
+
+## Stage 2 · Grey model
 
 1. Use matched references as camera guides. Block out height, skeletal landmarks and silhouette in front, side and back. Resolve depth against oblique, overhead and underside views. Prioritise the head likeness, hands, weight distribution and joint placement before secondary detail.
 2. During blockout and detailed modelling, render only the full-resolution work in progress in neutral grey. Disable automatic LOD generation from first import. Repeat the camera checks at the rig and material stages. Compare side by side and overlay silhouettes at common scale. Inspect the close-ups and the actual gameplay distance. Apply the companion's independent review process where available. Record the defect, view, correction and retest. Fix geometry, materials or weights at source, rerender affected and adjacent views and repeat while material issues remain fixable.
-3. Finish and review the grey edition below before starting any LOD or texture work. Apply this sequence even when working without the companion.
-4. Check topology, UVs, normals, texture seams, rig, sockets and budgets as applicable. Exercise shoulders, elbows, crouch, stride and weapon grips for stretching, gaps and clipping. Reimport the export and repeat checks in the target engine.
+3. Check topology, normals, rig, sockets and budgets as applicable. Exercise shoulders, elbows, crouch, stride and weapon grips for stretching, gaps and clipping. Reimport the export and repeat checks in the target engine.
 
 ## Standalone equipment
 
-Create separate male and female fit sub-sheets per item or set, each with the same 33 views and all three editions for new designs. Existing validated equipment can go straight to engine capture if requested. Start from the corresponding body dimensions. Share geometry where appropriate and document identical fits. Validate worn against each base, then exclude the wearer, mannequin, guides, body shadows and reflections from every standalone image. Preserve worn orientation, internal surfaces, openings, straps and thickness.
+Create separate male and female fit sub-sheets per item or set, each with the same 33 views and all three editions for new designs. Verify the fit on each corresponding body. A scaled variant without fit evidence remains unverified. Start from the corresponding body dimensions. Share geometry where appropriate and document identical fits. Validate worn against each base, then exclude the wearer, mannequin, guides, body shadows and reflections from every standalone image. Preserve worn orientation, internal surfaces, openings, straps and thickness.
 
 For sets, keep pieces in their equipped positions. For isolated items remap the four region keys in order to meaningful details. For a sword use tip, blade, guard and grip. Pass --details Tip Blade Guard Grip during planning and assembly to label the four groups. For an overview use identifying and construction details in the portrait and torso slots. Record the mapping. Link equipped sheets to the exact item revisions and fits and link each fit back to its equipped examples where available.
 
 ## Shared in-engine capture rules
 
-Capture every panel anew from the same subject revision within each edition running in the target engine. Drive the camera from plan.json, adapting axes to the engine. Lock exposure, projection, group framing, pose, lighting, simulation time and LOD. Remove floor occlusion for underside shots. Record engine and version, asset revision, scene, camera transforms, projection, framing, source and output per shot. Keep raw captures. Never substitute generated art, painted fixes or modelling viewport previews for engine evidence.
+Capture every panel anew from the same subject revision within each edition running in the target engine. Drive the camera from plan.json, adapting axes to the engine. Lock exposure, projection, group framing, pose, lighting and simulation time. Use the unreduced master for both rendered sheets. Remove floor occlusion for underside shots. Record engine and version, asset revision, scene, camera transforms, projection, framing, source and output per shot. Keep raw captures. Never substitute generated art, painted fixes or modelling viewport previews for engine evidence.
 
 ## Grey edition
 
@@ -63,10 +79,16 @@ After modelling and before texturing or generating LODs, capture a complete 33-v
 - Override every visible surface, including eyes, hair, underwear and attachments, with one opaque, matte, neutral grey lit material. Preserve mesh normals, geometry, skinning and real shadows. Disable all texture sampling, vertex colours, decals, normal and displacement maps, baked shading and material effects. Never desaturate textured captures. Show texture-dependent cards as actual geometry and flag limitations.
 - Compare each view with the reference. Check silhouettes, proportions, planes, seams, thickness, intersections and fit. Fix geometry at source, repeat the companion review loop and rebuild the full grey sheet before finishing materials. Recheck both rendered editions after any subsequent geometry change.
 
-## After grey review
+Reject a recognisable costume on the wrong face or body. Compare jaw taper, eyelids, gaze, nose and lip profile, hairline, hair volume, strand grouping, hands, joints, posture and garment layering at portrait and full scale. Inspect grip, attachment and clearance on both fits. A crude tube braid, protruding eyes or a generic head fails even when the outfit colours will match. Repeat construction and grey capture until all subjects pass.
 
-Start LOD creation and texturing only once the full-resolution model and its complete grey sheet have passed review. Neither may begin before or during grey modelling, including background generation, reduction, texture painting, baking, procedural materials or texture application. Record the passing mesh revision for each character state and equipment fit. If that geometry changes, pause both workflows, repeat the grey sheet and review, then rebuild or revalidate dependent LODs and textures.
+## Stage 3 · Full-resolution textured edition
 
-## Final edition
+Only after all grey reviews pass, create and apply materials and textures. Keep all LOD work disabled. Capture all 33 engine views per subject at full resolution using the grey cameras. Compare every panel to its corresponding approved reference and grey render. Check facial identity and expression, hair definition, skin tones, palette, edge treatment, surface response, seams, ornament, fabric folds and readability at gameplay scale. Reject a colour match that loses the reference's craftsmanship or likeness. Correct and repeat. Return shape defects to grey and rebuild dependent sheets. Reimport and review the textured master before recording a pass.
 
-Restore production materials and the chosen fixed final LOD. Reuse the grey camera transforms and framing. Build the engine sheet and compare every panel with both the grey mesh and its reference. Check missing, duplicate, mirrored, stale, cropped or mislabelled views manually alongside the file checks. If the asset changes, refresh the full affected edition. Deliver all three linked sheets, individual images, source, requested exports and verification notes. If engine access or evidence is missing, label the work partial and identify the outstanding shots.
+## Stage 4 · LODs
+
+Only after every textured subject passes may reduction, automatic generation, impostors or LOD tuning start. Keep the three sheets intact. For each level capture separate matched evidence against the original references and accepted textured master at the intended screen size. Check face and hair silhouette, fingers and grips, straps, weapons, garment edges, contact, shading and animation where applicable. Test transitions in both directions. Reject distracting pops, vanishing identifiers or clipping even when budgets pass. Revise failing levels and repeat adjacent transitions and the full chain review.
+
+## Delivery
+
+Deliver linked sheets for all subjects, individual images, source, requested exports and the stage verdicts with evidence and unresolved limitations. Verify links and exact revisions. Label incomplete work partial. Never present a rejected stage as finished.
