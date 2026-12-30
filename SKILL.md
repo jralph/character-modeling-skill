@@ -30,11 +30,19 @@ At grey, register the neutral view against the reference with a single camera, s
 
 ### Four colour passes and six diagnostic passes within grey
 
-Recapture every planned view four times on the same unreduced, textureless mesh. Use temporary opaque matte overrides with soft fill and a camera-relative key. Grey uses neutral studio light for the silhouette, red uses a grazing key from the left, blue from the right and green from above for recesses and overlaps. Keep shadow detail and avoid clipped channels. Lock pose, camera, background, exposure and mesh across passes. Change only the specified override and key. Never recolour a screenshot. These are inspection renders. Remove overrides before texturing.
+Recapture every planned view four times on the same unreduced, textureless mesh. Use temporary opaque matte overrides with soft fill and a camera-relative key. Grey uses neutral studio light for the silhouette, red uses a grazing key from the left, blue from the right and green from above for recesses and overlaps. Keep shadow detail and avoid clipped channels. Lock pose, camera, exposure and mesh across passes. Change only the specified override, key and inspection background. Never recolour a screenshot. These are inspection renders. Remove overrides before texturing.
 
 Inspect each quartet together. Trace suspected dents, gaps, floating layers or pinching through opposing light and adjacent views. Verify against grey and the source. Repair geometry, recapture all ten sets and repeat review before material work.
 
 For every planned camera also capture **MatCap** (curvature), **view-space normals** (orientation and smoothing), **AO** (contacts), **wireframe** (topology), **linear depth** (volume) and **component IDs** (layer boundaries). Use procedural inspection modes on the identical mesh before texturing. Keep depth ranges stable per camera group, normals in one convention and ID colours stable across views. No production maps, UV baking or authored materials. Inspect hidden contacts with sections or isolation as needed. A missing diagnostic blocks grey completion.
+
+### Background contrast for every capture
+
+Inspect the entire outline at native size and intended viewing size in colour and greyscale, including fine strands, open gaps, straps, fingers and contact edges. Verify **local luminance separation** on both lit and shadowed sides. A complementary hue alone can disappear in greyscale. Treat any lost contour as a capture failure. Check references and LOD transitions too. Preserve approved originals untouched.
+
+Use a flat unlit backdrop independent of illumination, reflections and exposure. Try charcoal behind bright clay, pale neutral behind dark passes and a reserved contrasting colour for IDs. Keep the same background within a pass and across revisions wherever it works. Choose by the actual edge values. If one backdrop loses part of the outline, supply paired dark and light captures with identical camera, pose, lighting and exposure. Check that every contour is clear in at least one. If the same area disappears in both, fix and repeat. Never add artificial outlines or alter the asset to gain contrast.
+
+Preserve raw depth, normals, AO and IDs unchanged. Apply a contrasting background only outside the true coverage mask in a separate inspection view for data passes. Exclude backgrounds and cast shadows from object masks and heatmaps. For native beauty captures keep the intended scene and supply additional contrast evidence where needed. The studio gradient is optional whenever it obscures an edge.
 
 ### Component and assembly reviews
 
@@ -70,12 +78,12 @@ python3 scripts/sheet.py /project/scout/base reference "Scout · Base" --build
 
 Use reference for ImageGen, grey, red, blue, green, matcap, normals, ao, wireframe, depth and ids for the ten raw mesh sheets and engine for the finished textured asset. Repeat the plan and build steps in that order, keeping the same subject directory, title and detail labels. Link all twelve sheets, including all ten passes within the geometry edition. Use --link PATH repeatedly on builds to connect related index.html files. Paths are relative to the working directory or absolute. Keep the directory tree together. Rebuild after changes and check every link. Use a fresh directory for a new revision.
 
-Each sheet has 33 independent images. Keep framing, pose, background and order fixed. Match studio lighting across reference, grey and textured sheets. Apply the prescribed key changes only in red, blue and green. Move the camera around a stationary subject. Yaw starts in front, negative towards the subject's anatomical left, positive towards its right. Elevation is measured from horizontal.
+Each sheet has 33 independent images. Keep framing, pose and order fixed. Follow the contrast rules for backgrounds. Match studio lighting across reference, grey and textured sheets. Apply the prescribed key changes only in red, blue and green. Move the camera around a stationary subject. Yaw starts in front, negative towards the subject's anatomical left, positive towards its right. Elevation is measured from horizontal.
 
 - Full subject, nine images. Front, left and right 54°, left and right profiles at 90°, back, directly overhead with forward towards the bottom of the frame, front looking down from +54° and front looking up from −54°.
 - Four detail groups, six images each. Shins and feet including soles and knees, legs from hip to ankle, torso from collar to hips including arms and hands, head including hair and neck. For each use front, both 54° angles, both profiles and back. Allow overlap at joints. Check that foreground geometry does not obstruct the intended detail.
 
-Match the example's single-row composition on a cool grey studio gradient with a bold upper-left title, soft contact shadows and short uppercase captions beneath each panel. Lead with large front and profile portraits, front, left 54° and back full figures, then a large frontal torso or loadout detail. Reuse the six corresponding images for this overview. Follow with the complete labelled groups. Keep one character and one state per sheet. Maintain common scale and baseline within each group. Use portrait frames with comfortable margins, neutral orthographic projection where possible and no HUD.
+Match the example's single-row composition on a cool grey studio gradient where contrast permits with a bold upper-left title, soft contact shadows and short uppercase captions beneath each panel. Lead with large front and profile portraits, front, left 54° and back full figures, then a large frontal torso or loadout detail. Reuse the six corresponding images for this overview. Follow with the complete labelled groups. Keep one character and one state per sheet. Maintain common scale and baseline within each group. Use portrait frames with comfortable margins, neutral orthographic projection where possible and no HUD.
 
 ## Stage 1 · Full reference library
 
