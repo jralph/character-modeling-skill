@@ -50,6 +50,12 @@ def main():
     if args.stage == 'engine':
         plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
                                lod_switching=False, simplification=False, textures=True)
+    if 'capture' in plan:
+        plan['capture']['background'] = dict(
+            check='local edge contrast in colour and greyscale',
+            fallback='matched light and dark pair',
+            preserve_raw=args.stage in diagnostics,
+            affects_lighting=False)
     path = root / 'plan.json'
     if path.exists() and json.loads(path.read_text('utf8')) != plan:
         parser.error('Different sheet already here. Use a fresh directory.')
