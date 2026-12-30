@@ -15,17 +15,18 @@ git clone https://github.com/jralph/character-modeling-skill.git .agents/skills/
 
 > Use $model-characters to create a forest ranger in our project's style. Start with the base, fit a separate leather armour set to both body types and link the equipped ranger to the matching armour sheet. Use the project's engine for grey and final captures.
 
-## Four stages, twelve matched sheets
+## Four stages, thirteen matched sheets
 
 | Builder stage | Output |
 | --- | --- |
 | `reference` | Individually generated ImageGen views |
 | `grey` | In-engine raw full-resolution mesh with neutral studio lighting, no textures, simplification or LOD switching |
 | `red`, `blue`, `green` | Same untextured mesh and cameras, matte overrides with left, right and overhead keys respectively |
+| `smooth` | Smooth shading on the same unreduced form with the grey camera and lighting |
 | `matcap`, `normals`, `ao`, `wireframe`, `depth`, `ids` | Geometry diagnostics from the same full-resolution cameras |
 | `engine` | Final textured in-engine captures |
 
-Each character state or equipment fit has 396 images across twelve sheets, including 330 geometry captures. Complete the whole reference library across all subjects first. Review and correct all ten geometry passes before texturing. Finish and review every full-resolution textured model before any LOD work. Review each reduced level and its transitions separately. See the [review ledger](references/stages.md) for the evidence checks. The camera plan records the grey capture requirements. Verify them in the engine, as the builder checks PNG files only.
+Each character state or equipment fit has 429 images across thirteen sheets, including 363 geometry captures. Complete the whole reference library across all subjects first. Review and correct all eleven geometry passes before texturing. Finish and review every full-resolution textured model before any LOD work. Review each reduced level and its transitions separately. See the [review ledger](references/stages.md) for the evidence checks. The camera plan records the grey capture requirements. Verify them in the engine, as the builder checks PNG files only.
 
 Each edition opens with two portraits, three full figures and a torso detail. The complete sheet contains nine full views and six angles for each of four detail groups. All oblique views use 54°. Equipment sheets show the items alone.
 
@@ -38,3 +39,9 @@ Review every component before dependent work and the whole assembly before textu
 Aim for 1:1 design fidelity. Document harmless variation and correct conspicuous errors even in small regions. Change method after two ineffective attempts. A fresh independent reviewer must judge the complete textured master against the originals before reduction. A low-poly aesthetic alone sets no triangle budget.
 
 Check the entire silhouette in colour and greyscale for every view. Use matched dark and light backdrops if a single background loses edges. Preserve raw data passes and exclude backgrounds from deviation maps.
+
+## Required surface review
+
+Sculpt and inspect organic forms before deliberately introducing facets. Compare the smooth and intended surfaces under matched cameras. Use [surface.py](scripts/surface.py) for the mesh and every geometry view. Inspect straight lines, grids, repetition and curvature, starting with the normal pass. Review visible patterns against the reference and explain intentional edges. A missing map or unresolved finding blocks texturing and LODs.
+
+The [surface protocol](references/stages.md#mandatory-surface-checks) covers setup, commands, the interactive map viewer and required evidence. Use Python 3.9+, NumPy, SciPy and Pillow. Recheck older geometry approvals before proceeding.
