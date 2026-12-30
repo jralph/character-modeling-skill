@@ -1,4 +1,4 @@
-"""Plan or assemble a single matched reference, grey or engine sheet. Python 3.9+."""
+"""Plan or assemble a single matched reference, geometry or engine sheet. Python 3.9+."""
 import argparse
 import json
 from html import escape
@@ -16,7 +16,7 @@ overview = ['head-front', 'head-left', 'full-front', 'full-left54',
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    parser.add_argument('stage', choices=['reference', 'grey', 'engine'])
+    parser.add_argument('stage', choices=['reference', 'grey', 'red', 'blue', 'green', 'engine'])
     parser.add_argument('title')
     parser.add_argument('--build', action='store_true')
     parser.add_argument('--link', type=Path, action='append', default=[])
@@ -34,10 +34,12 @@ def main():
             shots[key] = dict(file=key+'.png', region=region, view=view,
                               yaw=yaw, elevation=elevation)
     plan = dict(title=args.title, stage=args.stage, labels=labels, shots=shots)
-    if args.stage == 'grey':
+    keys = dict(grey='studio', red='grazing left', blue='grazing right', green='overhead')
+    if args.stage in keys:
         plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
                                lod_switching=False, simplification=False, textures=False,
-                               material='uniform matte grey', vertex_colours=False)
+                               material='uniform matte ' + args.stage, vertex_colours=False,
+                               camera_relative_key=keys[args.stage], fill='soft')
     if args.stage == 'engine':
         plan['capture'] = dict(source='in-engine', mesh='original-full-resolution',
                                lod_switching=False, simplification=False, textures=True)
@@ -96,4 +98,3 @@ img{height:25vh}article:first-of-type img{height:55vh}}
 
 if __name__ == '__main__':
     main()
-
