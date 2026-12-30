@@ -36,3 +36,5 @@ Each edition opens with two portraits, three full figures and a torso detail. Th
 Review every component before dependent work and the whole assembly before texturing and again before reduction. Compare grey, red, blue and green views alongside MatCap, normals, ambient occlusion, wireframe, depth and component IDs. The [comparison tool](scripts/compare.py) uses Pillow, NumPy and SciPy to measure registered views and generate thermal maps. Brighter regions flag larger differences for inspection. See the [review ledger](references/stages.md) for inputs and evidence. Existing reviews need new evidence and fresh approval records.
 
 Aim for 1:1 design fidelity. Document harmless variation and correct conspicuous errors even in small regions. Change method after two ineffective attempts. A fresh independent reviewer must judge the complete textured master against the originals before reduction. A low-poly aesthetic alone sets no triangle budget.
+
+Check the entire silhouette in colour and greyscale for every view. Use matched dark and light backdrops if a single background loses edges. Preserve raw data passes and exclude backgrounds from deviation maps.
