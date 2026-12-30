@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Modelling"
+  short_description: "Build character and equipment sheets from concept to engine"
+  default_prompt: "Use $model-characters to design and model this character and produce matching reference and in-engine sheets."
