@@ -1,6 +1,6 @@
 ---
 name: model-characters
-description: Design, model and review game characters, body bases, costumes, armour, weapons and wearable equipment. Use for character turnarounds, ImageGen reference sheets, standalone equipment fits, equipped variants and matching in-engine capture sheets. Works with design-3d-models.
+description: Design, model and review game characters, body bases, costumes, armour, weapons and wearable equipment. Use for character turnarounds, ImageGen reference sheets, textureless grey mesh reviews, standalone equipment fits, equipped variants and matching in-engine capture sheets. Works with design-3d-models.
 ---
 
 # Character modelling
@@ -13,7 +13,7 @@ Infer style, scale, engine, skeleton, proportions and budgets from project mater
 
 Start each new character with the unequipped base. Use a relaxed symmetrical A-pose, separated fingers, feet planted, hair clear of landmarks and neutral expression. Keep minimal opaque modesty underwear throughout, including rear and low views. Use fitted briefs and appropriate chest coverage. A druid might wear an opaque wrap with overlapping leaves. Check coverage through movement. Keep the layer separate from removable gear. Build and validate this base before fitting items. Retain its own sheets when adding equipped variants.
 
-## Plan and assemble both editions
+## Plan and assemble three editions
 
 Run these examples from the skill folder with project output paths. Python 3.9+ produces the plan. Assembly also requires Pillow.
 
@@ -23,7 +23,7 @@ python3 scripts/sheet.py /project/scout/base reference "Scout · Base"
 python3 scripts/sheet.py /project/scout/base reference "Scout · Base" --build
 ```
 
-Repeat for engine after modelling. Use --link PATH repeatedly on builds to connect related index.html files. Paths are relative to the working directory or absolute. Keep the directory tree together. Rebuild after changes and check every link. Use a fresh directory for a new revision.
+Use reference for ImageGen, grey for the raw mesh and engine for the finished textured asset. Repeat the plan and build steps in that order, keeping the same subject directory, title and detail labels. Link each edition to the other two. Use --link PATH repeatedly on builds to connect related index.html files. Paths are relative to the working directory or absolute. Keep the directory tree together. Rebuild after changes and check every link. Use a fresh directory for a new revision.
 
 Each edition has 33 independent images. Use identical framing, pose, world lighting, background and order across editions. Move the camera around a stationary subject. Yaw starts in front, negative towards the subject's anatomical left, positive towards its right. Elevation is measured from horizontal.
 
@@ -46,12 +46,22 @@ Compare landmarks, proportions, facial planes, seam paths, hair parting, asymmet
 
 ## Standalone equipment
 
-Create separate male and female fit sub-sheets per item or set, each with the same 33 views and both editions for new designs. Existing validated equipment can go straight to engine capture if requested. Start from the corresponding body dimensions. Share geometry where appropriate and document identical fits. Validate worn against each base, then exclude the wearer, mannequin, guides, body shadows and reflections from every standalone image. Preserve worn orientation, internal surfaces, openings, straps and thickness.
+Create separate male and female fit sub-sheets per item or set, each with the same 33 views and all three editions for new designs. Existing validated equipment can go straight to engine capture if requested. Start from the corresponding body dimensions. Share geometry where appropriate and document identical fits. Validate worn against each base, then exclude the wearer, mannequin, guides, body shadows and reflections from every standalone image. Preserve worn orientation, internal surfaces, openings, straps and thickness.
 
 For sets, keep pieces in their equipped positions. For isolated items remap the four region keys in order to meaningful details. For a sword use tip, blade, guard and grip. Pass --details Tip Blade Guard Grip during planning and assembly to label the four groups. For an overview use identifying and construction details in the portrait and torso slots. Record the mapping. Link equipped sheets to the exact item revisions and fits and link each fit back to its equipped examples where available.
 
+## Shared in-engine capture rules
+
+Capture every panel anew from the same subject revision within each edition running in the target engine. Drive the camera from plan.json, adapting axes to the engine. Lock exposure, projection, group framing, pose, lighting, simulation time and LOD. Remove floor occlusion for underside shots. Record engine and version, asset revision, scene, camera transforms, projection, framing, source and output per shot. Keep raw captures. Never substitute generated art, painted fixes or modelling viewport previews for engine evidence.
+
+## Grey edition
+
+After modelling and before texturing or generating LODs, capture a complete 33-view sheet in the target engine for each base, equipped variant and standalone equipment fit. Apply every shared capture, layout, coverage, linking and review rule. For existing assets use a separate capture scene and preserve the original materials and LODs.
+
+- Render the original full-resolution mesh at every distance. Disable automatic LOD selection, simplification, impostors and adaptive detail. If the engine requires an LOD slot, verify that the selected mesh matches the source. Record the mesh ID and triangle count and flag any unverified substitution.
+- Override every visible surface, including eyes, hair, underwear and attachments, with one opaque, matte, neutral grey lit material. Preserve mesh normals, geometry, skinning and real shadows. Disable all texture sampling, vertex colours, decals, normal and displacement maps, baked shading and material effects. Never desaturate textured captures. Show texture-dependent cards as actual geometry and flag limitations.
+- Compare each view with the reference. Check silhouettes, proportions, planes, seams, thickness, intersections and fit. Fix geometry at source, repeat the companion review loop and rebuild the full grey sheet before finishing materials. Recheck both rendered editions after any subsequent geometry change.
+
 ## Final edition
 
-Capture every panel anew from the same finished asset revision running in the target engine. Drive the camera from plan.json, adapting axes to the engine. Lock exposure, projection, group framing, pose, lighting, simulation time and LOD. Remove floor occlusion for underside shots. Record engine and version, asset revision, scene, camera transforms, projection, framing, source and output per shot. Keep raw captures. Never substitute generated art, painted fixes or modelling viewport previews for engine evidence.
-
-Build the engine sheet and compare every panel with its reference. Check missing, duplicate, mirrored, stale, cropped or mislabelled views manually alongside the file checks. If the asset changes, refresh the full affected edition. Deliver both linked sheets, individual images, source, requested exports and verification notes. If engine access or evidence is missing, label the work partial and identify the outstanding shots.
+Restore production materials and the chosen fixed final LOD. Reuse the grey camera transforms and framing. Build the engine sheet and compare every panel with both the grey mesh and its reference. Check missing, duplicate, mirrored, stale, cropped or mislabelled views manually alongside the file checks. If the asset changes, refresh the full affected edition. Deliver all three linked sheets, individual images, source, requested exports and verification notes. If engine access or evidence is missing, label the work partial and identify the outstanding shots.
