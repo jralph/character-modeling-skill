@@ -15,7 +15,7 @@ git clone https://github.com/jralph/character-modeling-skill.git .agents/skills/
 
 > Use $model-characters to create a forest ranger in our project's style. Start with the base, fit a separate leather armour set to both body types and link the equipped ranger to the matching armour sheet. Use the project's engine for grey and final captures.
 
-## Three matching editions
+## Four stages, three matching editions
 
 | Builder stage | Output |
 | --- | --- |
@@ -23,7 +23,7 @@ git clone https://github.com/jralph/character-modeling-skill.git .agents/skills/
 | `grey` | In-engine raw full-resolution mesh with a uniform matte grey material, no textures, simplification or LOD switching |
 | `engine` | Final textured in-engine captures |
 
-Each character state or equipment fit has 99 images across the three editions. Review and correct the grey geometry before texturing. The camera plan records the grey capture requirements. Verify them in the engine, as the builder checks PNG files only.
+Each character state or equipment fit has 99 images across the three editions. Complete the whole reference library across all subjects first. Review and correct the grey geometry before texturing. Finish and review every full-resolution textured model before any LOD work. Review each reduced level and its transitions separately. See the [review ledger](references/stages.md) for the evidence checks. The camera plan records the grey capture requirements. Verify them in the engine, as the builder checks PNG files only.
 
 Each edition opens with two portraits, three full figures and a torso detail. The complete sheet contains nine full views and six angles for each of four detail groups. All oblique views use 54°. Equipment sheets show the items alone.
 
